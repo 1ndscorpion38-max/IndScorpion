@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { EMBLEM_IMAGE } from '../data/galleryData';
 import { SafeImage } from './SafeImage';
 
-export type NavTarget = 'top' | 'gallery' | 'documentation';
+export type NavTarget = 'top' | 'gallery' | 'documentation' | 'contact';
 
 interface HeaderProps {
   activeView: 'home' | 'documentation';
@@ -13,6 +13,7 @@ interface HeaderProps {
 const NAV_LINKS: { id: Exclude<NavTarget, 'top'>; label: string }[] = [
   { id: 'gallery', label: 'Gallery' },
   { id: 'documentation', label: 'Documentation' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export function Header({ activeView, onNavigate }: HeaderProps) {

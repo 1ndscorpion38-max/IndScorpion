@@ -57,6 +57,19 @@ export default function App() {
       return;
     }
 
+    if (target === 'contact') {
+      if (window.location.hash !== '#contact') {
+        window.history.pushState(null, '', '#contact');
+      }
+      window.requestAnimationFrame(() => {
+        const el = document.getElementById('contact');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      return;
+    }
+
     // Navigating to #gallery
     if (window.location.hash !== '#gallery') {
       window.history.pushState(null, '', '#gallery');
