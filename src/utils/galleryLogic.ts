@@ -1,15 +1,3 @@
-import type { GalleryCategory, GalleryItem } from '../data/galleryData';
-
-export function filterGalleryItems(
-  items: readonly GalleryItem[],
-  category: GalleryCategory
-): GalleryItem[] {
-  if (category === 'all') {
-    return [...items];
-  }
-  return items.filter((item) => item.category === category);
-}
-
 export function stepLightboxIndex(
   currentIndex: number,
   delta: number,

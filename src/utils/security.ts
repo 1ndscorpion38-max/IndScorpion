@@ -68,3 +68,42 @@ export function isSafeHref(href: string): boolean {
     return false;
   }
 }
+
+export function getHttpsRedirectUrl(params: {
+  isProduction: boolean;
+  forwardedProto?: string;
+  secure: boolean;
+  hostname: string;
+  originalUrl: string;
+}): string | null {
+  if (!params.isProduction) return null;
+
+  const host = params.hostname.trim().toLowerCase();
+  if (!host || host === 'localhost' || host === '127.0.0.1' || host === '::1') {
+    return null;
+  }
+
+  // Guard against malformed or injected Host headers
+  if (!/^[a-z0-9.-]+$/.test(host)) {
+    return null;
+  }
+
+  const proto = params.forwardedProto
+    ? params.forwardedProto.split(',')[0].trim().toLowerCase()
+    : params.secure
+    ? 'https'
+    : 'http';
+
+  if (proto !== 'http') {
+    return null;
+  }
+
+  // Prevent protocol-relative open redirects (e.g. //evil.com)
+  const safePath =
+    params.originalUrl.startsWith('/') && !params.originalUrl.startsWith('//')
+      ? params.originalUrl
+      : '/';
+
+  return `https://${host}${safePath}`;
+}
+

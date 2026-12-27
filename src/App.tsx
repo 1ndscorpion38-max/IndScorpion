@@ -1,38 +1,79 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { DocumentationView } from './components/DocumentationView';
 import { Footer } from './components/Footer';
 import { GallerySection } from './components/GallerySection';
-import { Header } from './components/Header';
+import { Header, type NavTarget } from './components/Header';
 import { Hero } from './components/Hero';
 import { LightboxModal } from './components/LightboxModal';
-import { OverviewSection } from './components/OverviewSection';
-import { GALLERY_ITEMS, type GalleryCategory } from './data/galleryData';
-import { filterGalleryItems, stepLightboxIndex } from './utils/galleryLogic';
+import { GALLERY_ITEMS } from './data/galleryData';
+import { stepLightboxIndex } from './utils/galleryLogic';
+
+function isDocumentationHash(hash: string): boolean {
+  return hash === '#documentation' || hash.startsWith('#doc-section-');
+}
 
 export default function App() {
-  const [activeCategory, setActiveCategory] = useState<GalleryCategory>('all');
+  const [activeView, setActiveView] = useState<'home' | 'documentation'>(() =>
+    typeof window !== 'undefined' && isDocumentationHash(window.location.hash)
+      ? 'documentation'
+      : 'home'
+  );
   const [lightboxIndex, setLightboxIndex] = useState<number>(-1);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
 
-  const visibleItems = useMemo(
-    () => filterGalleryItems(GALLERY_ITEMS, activeCategory),
-    [activeCategory]
-  );
+  useEffect(() => {
+    const syncFromHash = () => {
+      if (isDocumentationHash(window.location.hash)) {
+        setActiveView('documentation');
+        setLightboxIndex(-1);
+      } else {
+        setActiveView('home');
+      }
+    };
 
-  const handleNavigate = useCallback((sectionId: string) => {
-    if (sectionId === 'top') {
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  const handleNavigate = useCallback((target: NavTarget) => {
+    setLightboxIndex(-1);
+
+    if (target === 'documentation') {
+      if (window.location.hash !== '#documentation') {
+        window.history.pushState(null, '', '#documentation');
+      }
+      setActiveView('documentation');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    const target = document.getElementById(sectionId);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, []);
 
-  const handleCategoryChange = useCallback((category: GalleryCategory) => {
-    setActiveCategory(category);
-    setLightboxIndex(-1);
-  }, []);
+    const switchingFromDocs = activeView === 'documentation';
+    if (target === 'top') {
+      if (window.location.hash) {
+        window.history.pushState(null, '', window.location.pathname);
+      }
+      setActiveView('home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // Navigating to #gallery
+    if (window.location.hash !== '#gallery') {
+      window.history.pushState(null, '', '#gallery');
+    }
+    setActiveView('home');
+    const scrollToGallery = () => {
+      const el = document.getElementById('gallery');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+    if (switchingFromDocs) {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(scrollToGallery));
+    } else {
+      scrollToGallery();
+    }
+  }, [activeView]);
 
   const handleOpenFrame = useCallback((index: number) => {
     lastTriggerRef.current = document.activeElement as HTMLElement | null;
@@ -41,7 +82,6 @@ export default function App() {
 
   const handleOpenFeatured = useCallback(() => {
     lastTriggerRef.current = document.activeElement as HTMLElement | null;
-    setActiveCategory('all');
     setLightboxIndex(0);
   }, []);
 
@@ -53,39 +93,36 @@ export default function App() {
     }
   }, []);
 
-  const handleStepLightbox = useCallback(
-    (delta: number) => {
-      setLightboxIndex((prev) => stepLightboxIndex(prev, delta, visibleItems.length));
-    },
-    [visibleItems.length]
-  );
+  const handleStepLightbox = useCallback((delta: number) => {
+    setLightboxIndex((prev) => stepLightboxIndex(prev, delta, GALLERY_ITEMS.length));
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#08080A] text-[#F4F4F5] flex flex-col">
-      <Header onNavigate={handleNavigate} />
+    <div className="min-h-screen bg-white text-[#0A0A0C] flex flex-col">
+      <Header activeView={activeView} onNavigate={handleNavigate} />
 
       <main className="flex-1">
-        <Hero
-          onExploreGallery={() => handleNavigate('gallery')}
-          onViewFeatured={handleOpenFeatured}
-          totalFrames={GALLERY_ITEMS.length}
-        />
-
-        <GallerySection
-          activeCategory={activeCategory}
-          items={visibleItems}
-          onCategoryChange={handleCategoryChange}
-          onSelectFrame={handleOpenFrame}
-        />
-
-        <OverviewSection />
+        {activeView === 'documentation' ? (
+          <DocumentationView />
+        ) : (
+          <>
+            <Hero
+              onExploreGallery={() => handleNavigate('gallery')}
+              onViewFeatured={handleOpenFeatured}
+            />
+            <GallerySection
+              items={GALLERY_ITEMS}
+              onSelectFrame={handleOpenFrame}
+            />
+          </>
+        )}
       </main>
 
       <Footer onNavigate={handleNavigate} />
 
-      {lightboxIndex >= 0 && (
+      {activeView === 'home' && lightboxIndex >= 0 && (
         <LightboxModal
-          items={visibleItems}
+          items={GALLERY_ITEMS}
           activeIndex={lightboxIndex}
           onClose={handleCloseLightbox}
           onStep={handleStepLightbox}

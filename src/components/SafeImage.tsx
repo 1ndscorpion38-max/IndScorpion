@@ -27,11 +27,11 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#141418] text-[#A1A1AA] border border-[#26262E] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#F4F4F5] text-[#52525B] border border-[#E4E4E7] p-6 text-center ${className}`}
       >
-        <ImageOff className="w-6 h-6 text-[#FF5A1F] mb-2" aria-hidden="true" />
-        <span className="text-sm font-medium text-[#F4F4F5]">{fallbackTitle}</span>
-        <span className="text-xs text-[#A1A1AA] mt-1">Visual preview unavailable</span>
+        <ImageOff className="w-6 h-6 text-[#C2410C] mb-2" aria-hidden="true" />
+        <span className="text-sm font-medium text-[#0A0A0C]">{fallbackTitle}</span>
+        <span className="text-xs text-[#52525B] mt-1">Visual preview unavailable</span>
       </div>
     );
   }

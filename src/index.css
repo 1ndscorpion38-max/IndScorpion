@@ -17,10 +17,10 @@
 
 @layer base {
   html {
-    background-color: #08080a;
-    color: #f4f4f5;
+    background-color: #ffffff;
+    color: #0a0a0c;
     font-family: var(--font-sans);
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   h1,

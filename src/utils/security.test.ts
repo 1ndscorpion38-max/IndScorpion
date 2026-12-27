@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  getHttpsRedirectUrl,
   isBlockedSensitivePath,
   isPathInsideBase,
   isSafeHref,
@@ -51,4 +52,57 @@ test('isSafeHref permits anchors, relative routes, https, and mailto only', () =
   assert.equal(isSafeHref('mailto:hello@example.com'), true);
   assert.equal(isSafeHref('javascript:alert(1)'), false);
   assert.equal(isSafeHref('http://insecure.example.com'), false);
+});
+
+test('getHttpsRedirectUrl redirects plain HTTP in production while skipping dev and localhost', () => {
+  assert.equal(
+    getHttpsRedirectUrl({
+      isProduction: false,
+      forwardedProto: 'http',
+      secure: false,
+      hostname: 'example.com',
+      originalUrl: '/#documentation',
+    }),
+    null
+  );
+  assert.equal(
+    getHttpsRedirectUrl({
+      isProduction: true,
+      forwardedProto: 'http',
+      secure: false,
+      hostname: 'localhost',
+      originalUrl: '/',
+    }),
+    null
+  );
+  assert.equal(
+    getHttpsRedirectUrl({
+      isProduction: true,
+      forwardedProto: 'https',
+      secure: true,
+      hostname: 'example.com',
+      originalUrl: '/',
+    }),
+    null
+  );
+  assert.equal(
+    getHttpsRedirectUrl({
+      isProduction: true,
+      forwardedProto: 'http',
+      secure: false,
+      hostname: 'example.com',
+      originalUrl: '/docs',
+    }),
+    'https://example.com/docs'
+  );
+  assert.equal(
+    getHttpsRedirectUrl({
+      isProduction: true,
+      forwardedProto: 'http',
+      secure: false,
+      hostname: 'example.com',
+      originalUrl: '//evil.com/phish',
+    }),
+    'https://example.com/'
+  );
 });

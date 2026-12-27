@@ -2,7 +2,11 @@ import express, { type Request, type Response, type NextFunction } from 'express
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { isBlockedSensitivePath, isPathInsideBase } from './src/utils/security.ts';
+import {
+  getHttpsRedirectUrl,
+  isBlockedSensitivePath,
+  isPathInsideBase,
+} from './src/utils/security.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,6 +36,7 @@ function applySecurityHeaders(_req: Request, res: Response, next: NextFunction):
       'Strict-Transport-Security',
       'max-age=31536000; includeSubDomains'
     );
+    res.setHeader('X-Frame-Options', 'DENY');
     res.setHeader(
       'Content-Security-Policy',
       [
@@ -44,8 +49,26 @@ function applySecurityHeaders(_req: Request, res: Response, next: NextFunction):
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
+        "frame-ancestors 'none'",
       ].join('; ')
     );
+  }
+  next();
+}
+
+function redirectToHttps(req: Request, res: Response, next: NextFunction): void {
+  const forwardedProto = req.headers['x-forwarded-proto'];
+  const redirectUrl = getHttpsRedirectUrl({
+    isProduction,
+    forwardedProto: Array.isArray(forwardedProto) ? forwardedProto[0] : forwardedProto,
+    secure: req.secure,
+    hostname: req.hostname,
+    originalUrl: req.originalUrl,
+  });
+
+  if (redirectUrl) {
+    res.redirect(301, redirectUrl);
+    return;
   }
   next();
 }
@@ -90,6 +113,7 @@ async function createServer(): Promise<void> {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
 
+  app.use(redirectToHttps);
   app.use(applySecurityHeaders);
   app.use(applyRateLimit);
   app.use(blockSensitivePaths);
