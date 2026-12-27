@@ -127,18 +127,18 @@ async function createServer(): Promise<void> {
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(ROOT_DIR);
-    app.use(
-      express.static(distDir, {
-        dotfiles: 'ignore',
-        index: false,
-        maxAge: '1d',
-        setHeaders: (res, filePath) => {
-          if (filePath.endsWith('.html')) {
-            res.setHeader('Cache-Control', 'no-cache');
-          }
-        },
-      })
-    );
+    const staticOptions = {
+      dotfiles: 'ignore' as const,
+      index: false,
+      maxAge: '1d',
+      setHeaders: (res: Response, filePath: string) => {
+        if (filePath.endsWith('.html')) {
+          res.setHeader('Cache-Control', 'no-cache');
+        }
+      },
+    };
+    app.use('/IndScorpion', express.static(distDir, staticOptions));
+    app.use(express.static(distDir, staticOptions));
 
     app.get('*', (req: Request, res: Response) => {
       const requested = path.resolve(distDir, '.' + req.path);

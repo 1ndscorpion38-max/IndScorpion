@@ -47,7 +47,7 @@ jobs:
 
       - name: Build static production bundle
         env:
-          VITE_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
+          VITE_BASE_PATH: "/IndScorpion/"
         run: |
           npx vite build
           test -f dist/index.html
