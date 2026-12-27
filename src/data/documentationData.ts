@@ -16,716 +16,694 @@ export interface DocSection {
 
 export const DOC_COVER = {
   title: 'ATOM ENGINE',
-  subtitle: 'Complete Technical & Product Documentation',
-  lead: "A clear guide to the engine's purpose, modules, scientific workflow, architecture, API direction, testing, limitations and development roadmap.",
-  basisLabel: 'Documentation basis:',
-  basisText:
-    'Atom Engine — Master Development Prompt V3.0 (the supplied project specification).',
-  callout:
-    'This document explains the intended system. It does not claim that every described module is already implemented, tested or scientifically validated.',
-  footerNote: 'Prepared in plain, reader-friendly English',
-};
-
-export const DOC_INTRO = {
-  heading: 'How to read this document',
-  paragraphs: [
-    'This guide is written for someone who wants to understand Atom Engine without needing to decode a technical planning document. It explains what each part is meant to do, how information moves through the system, and what evidence is needed before a result can be trusted.',
-    'The source specification describes the intended design and development requirements. It is not a code inspection report. For that reason, features are described as planned capabilities unless their implementation has been independently checked in the actual source code.',
-  ],
-  calloutLead: 'Important distinction:',
-  calloutText:
-    'a feature being described in a specification does not prove that it exists in the current software. Likewise, a calculation running successfully does not automatically prove that its scientific result is correct.',
+  subtitle: 'Complete Project Documentation',
+  lead: 'A practical guide to the application, scientific modules, data, AI command workflow, server API, setup and known limitations.',
+  note: 'This engine was built with the help of AI, but the concept was created by Scorpion.',
 };
 
 export const DOC_SECTIONS: DocSection[] = [
   {
     id: 'doc-section-1',
     number: 1,
-    title: 'Product overview',
+    title: 'Executive overview',
     blocks: [
       {
         type: 'paragraph',
-        text: 'Atom Engine is intended to be a modular scientific software platform for exploring and evaluating possibilities in the atomic, molecular, materials, nuclear and fundamental-particle domains.',
+        text: 'Atom Engine is a browser-based scientific workspace for exploring atomic, nuclear, molecular and subatomic systems. The user selects a system, supplies conditions or composition, runs calculations or an AI-assisted command, and reviews numerical output, visual models, graphs and recorded evidence.',
       },
       {
         type: 'paragraph',
-        text: 'The goal is not simply to show an animation or return a quick text answer. The system is intended to generate possible candidates, apply suitable scientific models, compare outputs with reference information, and explain how reliable each result is.',
+        text: 'The archive contains a React/Vite frontend, an Express server, TypeScript scientific modules, Web Workers for physics work, AI provider adapters, a command-planning and execution layer, SciData acquisition services, and Record Data Storage (RDS).',
       },
-      { type: 'subheading', text: 'What the product aims to support' },
       {
-        type: 'bullets',
-        items: [
-          'Explore combinations of chemical elements and possible molecular structures.',
-          'Investigate compounds, alloys and other multi-element materials.',
-          'Model selected atomic, molecular, nuclear and particle interactions.',
-          'Search large sets of possible combinations using computational methods.',
-          'Rank candidates using stated criteria such as predicted stability or feasibility, where the selected model supports those estimates.',
-          'Allow an external AI system to request supported calculations through a structured API.',
-          'Save calculation settings and results so that work can be reviewed or repeated.',
+        type: 'table',
+        headers: ['Area', 'What is present in the archive'],
+        rows: [
+          [
+            'User interface',
+            'Home, Engine workspace, 3D viewport, environment controls, Periodic Table, History, Guide, SciData and Ultra Mode components.',
+          ],
+          [
+            'Scientific engine',
+            'Atomic/quantum, nuclear, molecular, subatomic, reaction and discovery modules.',
+          ],
+          [
+            'AI integration',
+            'Provider manager and adapters for Gemini, OpenAI, Anthropic and compatible HTTP endpoints; command plan/execute routes.',
+          ],
+          [
+            'Data',
+            'Element properties, isotopes, ionization energies, ionic radii, decay modes, particle references, constants and nuclide datasets.',
+          ],
+          [
+            'Operations',
+            'Performance manager, worker pool, lifecycle controls, RDS logging and SciData synchronization APIs.',
+          ],
         ],
       },
-      { type: 'subheading', text: 'What it is not' },
       {
-        type: 'bullets',
-        items: [
-          'It is not a replacement for a real particle accelerator or laboratory experiment.',
-          'It should not present a theoretical prediction as an experimentally confirmed discovery.',
-          'It should not claim that every possible combination can be calculated accurately.',
-          'It should not display a scientific quantity when the selected model cannot calculate it reliably.',
-        ],
+        type: 'callout',
+        text: 'The existing in-project guide is the source for user-facing steps and limitations. This document expands that guide into a structured technical and operational reference without treating unimplemented ideas as completed features.',
       },
     ],
   },
   {
     id: 'doc-section-2',
     number: 2,
-    title: 'Core purpose and discovery principle',
+    title: 'Product scope and result integrity',
     blocks: [
+      { type: 'subheading', text: 'What the application is for' },
       {
-        type: 'paragraph',
-        text: 'The central idea is to explore a space of possibilities rather than only look up a fixed list of known answers. The engine should be able to generate candidate combinations and then decide which ones are meaningful enough to examine further.',
-      },
-      {
-        type: 'paragraph',
-        text: 'A generated candidate is only a starting point. It becomes scientifically interesting only after suitable models, reference checks and independent verification provide enough evidence.',
-      },
-      { type: 'subheading', text: 'A responsible discovery process' },
-      {
-        type: 'ordered',
+        type: 'bullets',
         items: [
-          "Generate a possible combination or interaction from the user's request or a search procedure.",
-          'Check whether the input is valid and whether the requested calculation is supported.',
-          'Run an appropriate fast screening step, if available.',
-          'Apply a more detailed scientific model to promising candidates.',
-          'Compare the output with known references and record the source of those references.',
-          'Estimate uncertainty and state the assumptions and limitations.',
-          'Assign a careful candidate label and save the calculation details.',
+          'Explore atomic orbitals and selected atomic electronic-structure calculations.',
+          'Evaluate nuclear properties such as binding energy, separation energies, decay Q-values and half-life where data or models support them.',
+          'Work with a supplied set of molecular examples, geometry optimization and molecular-dynamics steps.',
+          'Construct selected hadrons from quarks and compare supported particles against PDG reference data.',
+          'Screen and rank candidate nuclei, while retaining the distinction between candidates and confirmed discoveries.',
+          'Use an AI panel to turn supported natural-language requests into reviewable tool plans and execution steps.',
+        ],
+      },
+      { type: 'subheading', text: 'Evidence labels' },
+      {
+        type: 'table',
+        headers: ['Label', 'Meaning in the product guide'],
+        rows: [
+          ['Experimental', 'A value measured in a laboratory.'],
+          [
+            'Published Prediction',
+            'A value estimated by a published model but not confirmed.',
+          ],
+          ['Engine Calculated', 'A value calculated by Atom Engine.'],
+          [
+            'Approximation',
+            'A simplified calculation intended to provide an estimate.',
+          ],
+          ['Heuristic', 'A value or ranking produced using an estimation rule.'],
+          ['Illustrative', 'An explanatory example, not a measured result.'],
         ],
       },
       {
         type: 'callout',
-        text: 'An unfamiliar result is not automatically new. A database may be incomplete, and a model may produce an incorrect prediction. The engine must communicate that difference clearly.',
+        text: "Do not describe a calculated or predicted candidate as an experimentally confirmed discovery. The application's labels exist to help users understand the evidence behind displayed values.",
       },
     ],
   },
   {
     id: 'doc-section-3',
     number: 3,
-    title: 'Main scientific modules',
+    title: 'Main application areas',
     blocks: [
-      { type: 'subheading', text: '3.1 Mixer — atomic and molecular exploration' },
       {
-        type: 'paragraph',
-        text: 'Mixer is intended for exploring combinations of selected elements and investigating what may happen under specified conditions. A user may choose one or more elements, set their quantities or ratios, and provide environmental conditions.',
-      },
-      {
-        type: 'paragraph',
-        leadBold: 'Element selection:',
-        text: 'the design calls for access to the periodic table, selection of supported elements, multiple-element inputs, quantities and ratios, and relevant element properties.',
-      },
-      {
-        type: 'paragraph',
-        leadBold: 'Conditions:',
-        text: 'the specification lists temperature, pressure, reaction time, environment, catalysts, magnetic fields and electric fields. A control should only affect a calculation if the chosen scientific model can meaningfully use it.',
-      },
-      {
-        type: 'paragraph',
-        leadBold: 'Possible outputs:',
-        text: 'predicted products, reaction information, energy changes, stability or feasibility estimates, reaction-rate estimates, physical phase, confidence and uncertainty. These are only appropriate when supported by the selected model.',
-      },
-      {
-        type: 'paragraph',
-        text: 'Mixer should not assume that combining two elements always produces a simple compound. Real outcomes depend on chemistry, conditions, structure, kinetics and the limits of the model.',
-      },
-      {
-        type: 'subheading',
-        text: '3.2 Collider — particle and nuclear interaction exploration',
-      },
-      {
-        type: 'paragraph',
-        text: 'Collider is a separate module for supported particle and nuclear interaction models. It is inspired by the scientific principles used in particle-accelerator research, but a software model is not equivalent to an actual accelerator experiment.',
-      },
-      {
-        type: 'paragraph',
-        text: 'The planned controls include particle selection, collision energy, energy and momentum inputs, collision parameters and other conditions relevant to the chosen model. The energy range must be limited to what that model actually supports.',
-      },
-      {
-        type: 'paragraph',
-        text: 'The specification also mentions hypothetical interactions, including an X-boson-to-X-boson proposal. Such cases must be marked as hypotheses. They must not be described as established particles or experimentally confirmed interactions.',
-      },
-      {
-        type: 'paragraph',
-        text: 'Where supported, results may include possible products, energy and momentum information, conservation checks, candidate classifications, uncertainty and model limitations.',
-      },
-      { type: 'subheading', text: '3.3 Discovery Intelligence' },
-      {
-        type: 'paragraph',
-        text: 'Discovery Intelligence is the search and prioritisation layer. It is intended to explore many possible candidates and decide which ones deserve more detailed calculation.',
-      },
-      {
-        type: 'paragraph',
-        text: 'Possible techniques include combinatorial search, systematic screening, evolutionary algorithms, Bayesian optimisation, active learning and machine-learning-assisted ranking. These methods should be selected according to the problem; they are not interchangeable magic tools.',
-      },
-      { type: 'subheading', text: '3.4 Scientific Reference System' },
-      {
-        type: 'paragraph',
-        text: 'This system compares calculated outputs with available scientific databases and reference information. It should record where reference data came from, the dataset version and retrieval date, and whether a match is exact or approximate.',
-      },
-      {
-        type: 'paragraph',
-        text: 'No match in a reference database does not prove that a candidate is new. It may simply mean that the reference collection does not contain the relevant information.',
+        type: 'table',
+        headers: ['Area', 'Purpose and documented capabilities'],
+        rows: [
+          [
+            'Home',
+            'Previews hydrogen 1s, 2s, 2p and 3d orbital states; entry point to the Engine.',
+          ],
+          [
+            'Atomic',
+            'Exact and numerical one-electron solutions; SCF workflow for neutral atoms with Z=1–118. Guide names KS-LDA and Slater Xα methods.',
+          ],
+          [
+            'Nuclear',
+            'Binding energy, half-life, separation energy, decay Q-values and selected reaction-rate information.',
+          ],
+          [
+            'Molecular',
+            '10 documented molecule presets; forces, geometry optimization, molecular dynamics and Hückel orbital views.',
+          ],
+          [
+            'Subatomic',
+            'Build selected particles from quarks; inspect charge and strangeness; compare supported states with PDG reference masses.',
+          ],
+          [
+            'Discovery',
+            'Candidate nucleus screening strategies include Island of Stability, isotopes of a selected element and N=126.',
+          ],
+          [
+            'Conditions',
+            'Temperature and pressure controls with presets such as 300 K / 1 atm, 1,000 K, 10■ K and 120 GPa.',
+          ],
+          [
+            '3D View and Graphs',
+            'Rotate, zoom, pan, cutaway and density-sample controls; nuclide, binding-energy, decay and AI-generated plots.',
+          ],
+          [
+            'Periodic Table',
+            'Browse 118 elements and a Z≥119 frontier/tracking area; review change history.',
+          ],
+          [
+            'History',
+            'Search, filter, sort, inspect and bookmark saved records.',
+          ],
+          [
+            'RDS',
+            'Review run input, process, output and validation checks; export and import RDS JSON.',
+          ],
+          [
+            'SciData',
+            'Inspect dataset coverage, per-element details, provenance and sync/audit status.',
+          ],
+          [
+            'AI Panel',
+            'Select provider/model, plan a command, approve and execute, or use Run now; download output as CSV or JSON.',
+          ],
+        ],
       },
     ],
   },
   {
     id: 'doc-section-4',
     number: 4,
-    title: 'How a calculation should work',
+    title: 'Scientific engine modules',
     blocks: [
+      { type: 'subheading', text: 'Atomic and quantum' },
       {
         type: 'paragraph',
-        text: 'A typical run should follow a consistent path. This makes results easier to understand, debug and reproduce.',
+        text: 'The source tree contains a dedicated quantum module with constants, hydrogen solutions, radial solver, sampling, self-consistent-field (SCF) solver, types and verification. The included guide documents exact and numerical one-electron solutions, and SCF for neutral atoms from atomic number 1 through 118. It also states that the current solver scope is neutral atoms and one-electron ions; users may see "Not Calculated" for unsupported charge states.',
       },
-      {
-        type: 'table',
-        headers: ['Step', 'What happens'],
-        rows: [
-          [
-            'Input',
-            'The user or an AI tool supplies elements/particles, quantities, conditions and requested operation.',
-          ],
-          [
-            'Validation',
-            'The engine checks formats, ranges, required fields and whether the requested model supports the inputs.',
-          ],
-          [
-            'Model selection',
-            'The system selects a scientific model suitable for the requested domain and records its version.',
-          ],
-          [
-            'Calculation',
-            'The model performs the supported computation. Unsupported quantities are not invented.',
-          ],
-          [
-            'Checks',
-            'Applicable conservation laws, numerical checks and model-specific conditions are evaluated.',
-          ],
-          [
-            'Reference comparison',
-            'The result is compared with available scientific reference data, where possible.',
-          ],
-          [
-            'Classification',
-            'The candidate is labelled according to the evidence available.',
-          ],
-          [
-            'Report and storage',
-            'Inputs, outputs, versions, assumptions, warnings and status are saved for later review.',
-          ],
-        ],
-      },
-      { type: 'subheading', text: 'Why model selection matters' },
+      { type: 'subheading', text: 'Nuclear physics' },
       {
         type: 'paragraph',
-        text: 'Atomic physics, computational chemistry, materials science, nuclear physics and particle physics use different theories, data and numerical methods. One general formula cannot accurately represent every process. Atom Engine therefore needs separate scientific model systems, connected through clear interfaces.',
+        text: 'The nuclear code includes a physics kernel and a detailed nuclear-physics module. The visible implementation includes a Weizsäcker total-binding-energy calculation path, resolution of total binding energy, detailed nuclide evaluation and candidate evaluation. The guide describes binding energy, half-life, neutron/proton separation energies, decay Q-values and selected reaction-rate data.',
       },
-      { type: 'subheading', text: 'Multi-level calculation' },
+      { type: 'subheading', text: 'Molecular calculations' },
       {
         type: 'paragraph',
-        text: 'Where appropriate, a run may use a fast screening stage, an intermediate prediction stage and a higher-accuracy verification stage. The report must state which stages actually ran. A quick screening result must not be described as a high-accuracy simulation.',
+        text: 'The molecular folder contains electronic-structure, force-field, library, light-molecule builder, reaction stoichiometry and shared types. The project guide documents a library of 10 molecules, geometry optimization, molecular dynamics and Hückel orbital display. It does not establish a general-purpose quantum-chemistry package for arbitrary molecular systems.',
+      },
+      { type: 'subheading', text: 'Subatomic and particle composition' },
+      {
+        type: 'paragraph',
+        text: 'The subatomic module defines quark specifications and hadron-composition analysis. The guide lists presets p, n, π■, K■, Λ■ and Δ■■, and permits construction with up to six quarks. Charge, strangeness and Singlet/Invalid status are displayed; a measured mass is shown when the composition matches a PDG data entry.',
+      },
+      { type: 'subheading', text: 'Discovery intelligence' },
+      {
+        type: 'paragraph',
+        text: 'Discovery intelligence defines campaign strategies, candidate seeds, ranking criteria, candidate records and a report pipeline. The guide describes ranking candidate nuclei and tracking frontier candidates at Z≥119. Such entries remain candidates or predictions unless supported by experimental evidence.',
+      },
+      { type: 'subheading', text: 'Reaction and calculation tools' },
+      {
+        type: 'paragraph',
+        text: 'The engine includes reaction matching, reaction rates, molecular reaction stoichiometry, tool capability registration, parameter validation, execution and result validation. The RDS sample records include an example of balancing Fe + O■ → Fe■O■ using exact rational stoichiometry and conservation checks. That example is a recorded computational result, not proof that every reaction class is supported.',
       },
     ],
   },
   {
     id: 'doc-section-5',
     number: 5,
-    title: 'Discovery Intelligence',
+    title: 'Scientific data inventory',
     blocks: [
       {
         type: 'paragraph',
-        text: 'Discovery Intelligence is intended to reduce a very large search space into a smaller set of promising candidates. It does this in stages instead of applying the most expensive calculation to every possibility.',
+        text: 'The archive includes local scientific data assets under public/assets/aistudio and runtime JSON data under public/data. The table below reports row counts read from the CSV files in the uploaded ZIP; counts are file rows excluding the header.',
       },
-      { type: 'subheading', text: 'Candidate labels' },
       {
         type: 'table',
-        headers: ['Label', 'Meaning'],
+        headers: ['Dataset file', 'Rows', 'What its columns indicate'],
         rows: [
           [
-            'KNOWN',
-            'The candidate is already established or documented in the references used.',
+            'element_properties...csv',
+            '118',
+            'Element identity, electron configuration, radii and selected properties.',
           ],
           [
-            'KNOWN UNDER DIFFERENT CONDITIONS',
-            'The candidate is known, but this run examines different stated conditions.',
+            'standard_atomic_weights...csv',
+            '118',
+            'CIAAW 2024 standard atomic-weight values and ranges.',
           ],
           [
-            'PREDICTED CANDIDATE',
-            'A computational model has predicted it; this is not experimental confirmation.',
+            'fundamental_constants_CODATA_2022...csv',
+            '41',
+            'Physical constants, uncertainties, units and source URLs.',
           ],
-          ['UNVERIFIED', 'Available evidence is not enough for a reliable conclusion.'],
           [
-            'NEW CANDIDATE',
-            'A potentially interesting candidate that still requires further scientific verification.',
+            'ionic_radii...csv',
+            '507',
+            'Ionic radius records by element, charge and coordination.',
+          ],
+          [
+            'ionization_energies...csv',
+            '5,847',
+            'Ionization energies and state/configuration metadata.',
+          ],
+          [
+            'isotopes...csv',
+            '3,557',
+            'Isotopic masses, neutron numbers, abundance and half-life fields.',
+          ],
+          [
+            'isotope_decay_modes...csv',
+            '5,783',
+            'Decay-mode records and intensity/status fields.',
+          ],
+          [
+            'particles_PDG...csv',
+            '670',
+            'Particle identifiers, masses, widths, lifetimes and quantum numbers.',
+          ],
+          [
+            'particle_masses_CODATA_2022...csv',
+            '6',
+            'Selected particle rest-mass reference values.',
+          ],
+          [
+            'phase_transitions...csv',
+            '107',
+            'Melting, boiling, critical and triple-point fields.',
+          ],
+          [
+            'source_keys...csv',
+            '146',
+            'Table/column/unit to citation-key mapping.',
           ],
         ],
       },
       {
         type: 'paragraph',
-        text: 'The label "new discovery" should be reserved for cases with appropriate scientific evidence beyond an unfamiliar software output.',
+        text: 'The ZIP also contains knownNuclides.json, predictedWS4.json and reactionRates.json. The user guide identifies NIST, PubChem and IAEA as SciData reference sources. The actual data coverage and provenance should be checked in the SciData audit/report screens before making claims about completeness.',
       },
-      { type: 'subheading', text: 'Ranking' },
       {
-        type: 'paragraph',
-        text: 'A ranking is only meaningful when its criteria are visible. For example, candidates might be ordered by a model-based stability estimate or another defined score. The system should explain what the score means, which model produced it and what uncertainty applies.',
+        type: 'callout',
+        text: 'A pack manifest and data_sources_and_status CSV are also included. These are useful for checking which data packs are included, their status and the source/coverage notes.',
       },
     ],
   },
   {
     id: 'doc-section-6',
     number: 6,
-    title: 'Scientific reference system',
+    title: 'SciData: acquisition and maintenance',
     blocks: [
+      {
+        type: 'paragraph',
+        text: 'The server exposes SciData endpoints for status, report, requirements, element details, bundle retrieval, synchronization and pruning optional data. The frontend includes overview, elements, datasets and audit tabs.',
+      },
       {
         type: 'bullets',
         items: [
-          'Match known substances, structures, isotopes or particles where the available reference data permits.',
-          'Compare relevant properties rather than relying on names alone.',
-          'Record source names, dataset versions and retrieval dates.',
-          'Identify exact matches separately from approximate matches.',
-          'Show when reference information is unavailable.',
-          'Preserve the link between a prediction and the data and model used to produce it.',
+          'Enrich All 118: requests enrichment across all 118 elements.',
+          'Enrich: requests enrichment for one selected element.',
+          'Bulk Sync: requests a selected data update rather than all available data.',
+          'Pause / Resume: controls an active synchronization job.',
+          'Prune Optional: removes optional data; the built-in guide says essential verified data is retained.',
         ],
       },
       {
         type: 'paragraph',
-        text: 'Reference data itself can contain gaps, uncertainty or licence restrictions. Data provenance and redistribution rights are therefore part of the technical design, not an afterthought.',
+        text: "An internet connection is required for updates. The in-project guide states a 300 MB SciData data limit. Treat that as the application's documented limit, not as a guarantee that every source dataset is already downloaded.",
+      },
+      { type: 'subheading', text: 'Data provenance' },
+      {
+        type: 'paragraph',
+        text: 'When reviewing a value, check its source URL, source key, unit, uncertainty and data-status label where available. A dataset being present in the ZIP does not by itself prove that every value has been independently revalidated or that every external source is currently reachable.',
       },
     ],
   },
   {
     id: 'doc-section-7',
     number: 7,
-    title: 'Interface and user workflow',
+    title: 'AI providers and command execution',
     blocks: [
       {
         type: 'paragraph',
-        text: 'The interface is intended to make complex calculations understandable. The specification calls for a periodic table, element and particle selection, separate Mixer and Collider work areas, environmental and energy controls, candidate lists, result panels, comparisons, graphs, search, filters, run history and export options.',
+        text: 'The server-side AI layer contains a provider manager and adapters for Gemini, OpenAI, Anthropic and compatible HTTP APIs. Provider routes allow the client to inspect providers, select a provider, configure it, test it and invoke it. The environment example lists GEMINI_API_KEY as the primary key and optional keys/base URLs for the other providers.',
       },
-      { type: 'subheading', text: 'Compare with real life' },
+      { type: 'subheading', text: 'Documented user workflow' },
+      {
+        type: 'bullets',
+        items: [
+          'Enable Ultra mode from the top bar and review the warning dialog.',
+          'Choose a provider and model in the AI Panel. If no key is configured, the interface can show Local Fallback.',
+          'Enter a request using clear scientific terms. The guide recommends keeping core scientific terms in English.',
+          'Choose Plan and inspect the proposed steps.',
+          'Choose Approve & execute to run the reviewed plan, or Run now for direct execution.',
+          'Review the AI Result and any Analysis Plot; export output as CSV or JSON when available.',
+        ],
+      },
+      { type: 'subheading', text: 'Command API' },
+      {
+        type: 'table',
+        headers: ['Method and path', 'Purpose indicated by route'],
+        rows: [
+          ['POST /api/command/plan', 'Create a plan for a command.'],
+          ['POST /api/command/execute', 'Execute a submitted plan/request.'],
+          ['POST /api/command/cancel', 'Cancel a run.'],
+          ['GET /api/command/runs', 'List command runs.'],
+          ['GET /api/command/runs/:runId', 'Retrieve one run.'],
+        ],
+      },
       {
         type: 'paragraph',
-        text: 'The design describes an optional comparison feature. It should only appear when the user chooses it, rather than automatically placing real-world information beside every result.',
-      },
-      { type: 'subheading', text: 'History and exports' },
-      {
-        type: 'paragraph',
-        text: 'A useful history record should preserve the inputs, settings, model version, dataset version, result, warnings and status. Users should be able to reopen or rerun a previous configuration, compare runs and export suitable information to CSV or PDF.',
+        text: 'The AI is an interface and orchestration layer around registered engine tools. It should not be presented as an unrestricted autonomous scientist. Scientific output still depends on the implemented tools, supplied data, validation checks and evidence category.',
       },
       {
-        type: 'paragraph',
-        text: 'A graph or 3D view is a way to inspect information. It does not increase the scientific accuracy of the underlying calculation.',
+        type: 'callout',
+        text: 'The guide states that the AI Panel refuses weapon-related requests.',
       },
     ],
   },
   {
     id: 'doc-section-8',
     number: 8,
-    title: 'Batch processing',
+    title: 'Record Data Storage (RDS)',
     blocks: [
       {
         type: 'paragraph',
-        text: 'Batch processing allows the engine to examine many candidate combinations in one managed job, where available computing resources make that practical.',
+        text: 'RDS records the lifecycle of engine and AI activity. The server provides routes for statistics, record listing, individual record retrieval, streaming, record creation, export and import. The frontend provides an RDS panel and record viewer under History.',
       },
       {
-        type: 'bullets',
-        items: [
-          'Create and manage batch jobs.',
-          'Prioritise candidates for calculation.',
-          'Show progress and meaningful job states.',
-          'Allow cancellation and, where implemented, resumption.',
-          'Manage CPU, memory and other resources.',
-          'Store results and errors.',
-          'Keep execution reproducible.',
+        type: 'table',
+        headers: ['Record information', 'Purpose'],
+        rows: [
+          ['Input', 'The command, parameters or selected system.'],
+          ['Process', 'The execution step or method description.'],
+          ['Output', 'The returned result or summary.'],
+          ['Formulas', 'Formula or solver descriptions, when recorded.'],
+          ['Validation checks', 'Checks and their outcomes.'],
+          [
+            'Verification level/source',
+            'Indicates whether the result is experimental, estimated, calculated, validated or otherwise classified.',
+          ],
+          [
+            'Status and timing',
+            'Tracks pending/running/completed/failed/verified status and timestamps/duration.',
+          ],
         ],
+      },
+      { type: 'subheading', text: 'Archive observation' },
+      {
+        type: 'paragraph',
+        text: 'The supplied RDS manifest reports 34 total records, while the records.ndjson file contains 36 non-empty lines. The manifest status/category totals therefore do not match the raw line count in this archive. Rebuild or reconcile the manifest before using its totals as authoritative.',
       },
       {
         type: 'paragraph',
-        text: 'The system should report separate counts for candidates generated, screened, successfully calculated and scientifically validated. These counts describe different stages and must not be combined into one impressive-looking total.',
+        text: 'The manifest also reports 2 failed records and 3 verified records. These are archive snapshot counts, not a statement about current runtime health.',
       },
     ],
   },
   {
     id: 'doc-section-9',
     number: 9,
-    title: 'AI integration and API',
+    title: 'User data, history and exports',
     blocks: [
       {
         type: 'paragraph',
-        text: 'The API is intended to let an external AI system operate supported engine functions. The AI should translate a request into structured inputs; the engine should validate those inputs and perform only operations it actually supports.',
+        text: 'The included guide states that History and saved particles are stored in the current browser. Clearing browser site data deletes those local records, so users should export them periodically. RDS logs and SciData are stored in the project data folder.',
       },
-      { type: 'subheading', text: 'Planned API capabilities' },
       {
-        type: 'bullets',
-        items: [
-          'REST-based endpoints.',
-          'Structured JSON request and response formats.',
-          'Compatibility with tool or function calling.',
-          'Input validation and clear error responses.',
-          'Job-status reporting for longer tasks.',
-          'Result retrieval and candidate search.',
-          'Configuration management and access control.',
+        type: 'table',
+        headers: ['Action', 'Documented behavior'],
+        rows: [
+          ['Save Calc / Log Exp', 'Save a calculation or log an experiment from the System tab.'],
+          ['History search/filter/sort', 'Find saved entries and narrow or order the list.'],
+          ['Inspect / Save / Engine', 'Inspect a saved item in 3D, bookmark it or reopen it in the Engine.'],
+          [
+            'History Export (JSON)',
+            'Exports History data; the guide says there is currently no matching History JSON import.',
+          ],
+          ['RDS Export All / Selected', 'Exports all RDS records or selected records.'],
+          ['RDS Import', 'Loads an RDS JSON file into the engine.'],
+          [
+            'Export Nucleus XYZ',
+            'Exports a visualisation-oriented nucleus file; proton/neutron positions are not measured positions.',
+          ],
         ],
-      },
-      { type: 'subheading', text: 'Example request shape' },
-      {
-        type: 'paragraph',
-        text: 'The following is an illustrative format only. It is not a confirmed live endpoint or a tested API contract:',
-      },
-      {
-        type: 'code',
-        code: '{"operation":"candidate_search", "inputs":{"elements":["H","O"]},\n"conditions":{"temperature_K":298}}',
-      },
-      {
-        type: 'paragraph',
-        text: 'A real API specification must define exact endpoint paths, required fields, accepted units, response schemas, error codes, authentication and versioning. Those details must be taken from the implemented API, not guessed.',
-      },
-      {
-        type: 'paragraph',
-        text: 'AI must not bypass validation or make an unsupported calculation look verified.',
       },
     ],
   },
   {
     id: 'doc-section-10',
     number: 10,
-    title: 'Software architecture',
+    title: 'Performance and Ultra Mode',
     blocks: [
       {
         type: 'paragraph',
-        text: 'The specification calls for a modular system rather than one large program where every feature depends directly on every other feature.',
-      },
-      {
-        type: 'table',
-        headers: ['Layer', 'Responsibility'],
-        rows: [
-          [
-            'Core platform',
-            'Shared configuration, common types, logging, errors and application services.',
-          ],
-          [
-            'Scientific model interface',
-            'A consistent way to call different scientific models.',
-          ],
-          [
-            'Atomic and molecular engine',
-            'Atomic, molecular and material calculations that are actually supported.',
-          ],
-          ['Nuclear engine', 'Supported isotope and nuclear models.'],
-          ['Particle engine', 'Supported particle data and interaction models.'],
-          [
-            'Discovery Intelligence',
-            'Candidate generation, filtering, ranking and batch exploration.',
-          ],
-          [
-            'Reference system',
-            'Scientific reference matching and data provenance.',
-          ],
-          [
-            'Data and storage',
-            'Datasets, run records, configuration and saved results.',
-          ],
-          [
-            'API and AI integration',
-            'Structured external access and permission checks.',
-          ],
-          [
-            'User interface',
-            'Controls, results, graphs, history and visualisation.',
-          ],
-          [
-            'Execution backend',
-            'CPU/GPU execution where supported by the implementation.',
-          ],
-          [
-            'Testing and validation',
-            'Software tests and scientific benchmark comparisons.',
-          ],
-        ],
+        text: 'The project includes a performance manager, device profile, governor, performance snapshot hook, physics workers and a worker pool. The main application sends system parameters and a performance budget to a physics Web Worker. The budget includes particle cap, render scale and physics substeps.',
       },
       {
         type: 'paragraph',
-        text: 'Each module should have defined inputs, outputs and dependencies. Replaceable model adapters allow a better scientific model to be integrated later without rebuilding the entire product. Versioned configurations help make results reproducible.',
+        text: 'Ultra mode is controlled from the top bar and requires confirmation. The guide says it increases particle and solver limits. If frame rate falls, the engine automatically lowers settings; if performance problems continue, it switches back to Normal mode.',
+      },
+      {
+        type: 'paragraph',
+        text: 'No benchmark result or fixed calculations-per-second figure is established by the archive documentation. Do not advertise a throughput target as measured performance unless a repeatable benchmark is run on specified hardware.',
+      },
+      { type: 'subheading', text: 'Lifecycle controls' },
+      {
+        type: 'bullets',
+        items: [
+          'Pause: stops 3D animation and molecular dynamics; selecting again resumes.',
+          'Reset: restores camera and temporary settings; selected element, conditions and saved data remain.',
+          'Restart: saves and checks data before restarting; restart is cancelled if saving fails.',
+          'Reset and Restart both ask for confirmation.',
+        ],
       },
     ],
   },
   {
     id: 'doc-section-11',
     number: 11,
-    title: 'Data, reproducibility and history',
+    title: 'Interface controls and keyboard shortcuts',
     blocks: [
       {
-        type: 'paragraph',
-        text: 'A scientific result is more useful when another person can understand how it was produced. A saved run should ideally include:',
+        type: 'table',
+        headers: ['Shortcut / action', 'Behavior'],
+        rows: [
+          [
+            'Shift + .',
+            'Open or close the side panel on the Engine screen; not active inside input fields/dropdowns.',
+          ],
+          ['Esc', 'Close an open popup/dialog.'],
+          ['Enter', 'Create a plan in the AI Panel.'],
+          ['Shift + Enter', 'Insert a new line in the AI Panel.'],
+          ['Left / Right', 'Adjust the selected slider slightly.'],
+          ['Up / Down', 'Adjust Z, N or charge fields.'],
+          ['Tab / Shift + Tab', 'Move focus forward/backward between controls.'],
+          ['Enter / Space', 'Activate the focused button.'],
+        ],
       },
+      { type: 'subheading', text: '3D navigation' },
       {
-        type: 'bullets',
-        items: [
-          'Input values and units.',
-          'Selected model and model version.',
-          'Dataset names and versions.',
-          'Software version and relevant configuration.',
-          'Output values and units.',
-          'Warnings, assumptions and known limitations.',
-          'Validation and test status.',
-          'Time and identifier for the run, where supported.',
+        type: 'table',
+        headers: ['Action', 'Mouse', 'Phone/tablet'],
+        rows: [
+          ['Rotate', 'Left-button drag', 'One-finger drag'],
+          ['Zoom', 'Scroll wheel', 'Pinch'],
+          ['Pan', 'Right-button drag, or Shift + left drag', 'Two-finger drag'],
         ],
       },
       {
         type: 'paragraph',
-        text: 'If any of these details are missing, the report should say so. The system should not fill gaps with invented information.',
+        text: 'The guide describes touch navigation, although the project metadata and user interface should be evaluated separately before promising full mobile support.',
       },
     ],
   },
   {
     id: 'doc-section-12',
     number: 12,
-    title: 'Scientific accuracy and validation',
+    title: 'Installation and local operation',
     blocks: [
       {
         type: 'paragraph',
-        text: 'Scientific reliability is more important than a visually impressive result. Each model needs a clear description of what it can calculate, its supported range, assumptions and limitations.',
+        text: 'The project guide specifies Node.js 20.19+ or 22.12+.',
       },
-      { type: 'subheading', text: 'Checks' },
+      { type: 'subheading', text: 'Development setup' },
       {
-        type: 'bullets',
-        items: [
-          'Conservation of energy, where applicable.',
-          'Conservation of momentum, where applicable.',
-          'Conservation of electric charge, where applicable.',
-          'Other relevant conservation laws.',
-          'Numerical stability and model-specific validity conditions.',
-        ],
+        type: 'code',
+        code: `1. Extract Atomic-world-main.zip
+2. Open a terminal in the project folder
+3. npm install
+4. Copy .env.example to .env if configuring AI providers
+5. Add provider keys only to the server environment
+6. npm run dev
+7. Open http://localhost:3000`,
+      },
+      { type: 'subheading', text: 'Production build' },
+      {
+        type: 'code',
+        code: `npm run build
+# macOS / Linux
+NODE_ENV=production npx tsx server.ts
+# Windows PowerShell
+$env:NODE_ENV="production"; npx tsx server.ts`,
       },
       {
         type: 'paragraph',
-        text: 'Not every check applies to every model. The engine should run the relevant checks and explain which ones were not applicable.',
+        text: "The guide states that npm start currently produces an error and recommends the explicit tsx server command above. Although package.json contains a start script, this documentation preserves the guide's warning; validate the startup path before deployment.",
       },
-      { type: 'subheading', text: 'Three different kinds of confidence' },
+      {
+        type: 'paragraph',
+        text: 'Direct Engine route: http://localhost:3000/?view=engine',
+      },
+      { type: 'subheading', text: 'Available package scripts' },
       {
         type: 'table',
-        headers: ['Term', 'Meaning'],
+        headers: ['Script', 'Command'],
         rows: [
-          [
-            'Software test',
-            'The code behaved as expected for a defined test.',
-          ],
-          [
-            'Scientific validation',
-            'The output was compared with suitable reference calculations, measurements or accepted results.',
-          ],
-          [
-            'Prediction',
-            'The model produced an estimate that may still need independent verification.',
-          ],
+          ['dev', 'tsx server.ts'],
+          ['build', 'vite build'],
+          ['start', 'node server.ts (guide warns this currently errors)'],
+          ['preview', 'vite preview'],
+          ['clean', 'rm -rf dist server.js'],
+          ['lint', 'tsc --noEmit'],
         ],
-      },
-      {
-        type: 'paragraph',
-        text: 'Passing a software test does not prove scientific correctness. A scientifically plausible output is not automatically experimentally confirmed.',
       },
     ],
   },
   {
     id: 'doc-section-13',
     number: 13,
-    title: 'Security and reliability',
+    title: 'Server API reference',
     blocks: [
       {
-        type: 'bullets',
-        items: [
-          'Validate user and API inputs.',
-          'Handle configuration safely.',
-          'Use secure API authentication and permissions.',
-          'Log errors without exposing secrets.',
-          'Set resource limits to prevent uncontrolled jobs.',
-          'Separate customer data where the deployment requires it.',
-          'Provide backup and recovery mechanisms where needed.',
-          'Manage secrets outside source code.',
-          'Track dependencies and compatible versions.',
-          'Include appropriate safety checks for potentially hazardous scientific applications.',
+        type: 'paragraph',
+        text: 'The following routes are mounted by server.ts. Individual request/response schemas are defined in the TypeScript route files; inspect those files before integrating an external client.',
+      },
+      {
+        type: 'table',
+        headers: ['Base path', 'Routes found in source', 'Function'],
+        rows: [
+          ['/api/health', 'GET /', 'Health/configuration status.'],
+          [
+            '/api/ai',
+            'GET /providers; POST /providers/select; /providers/configure; /providers/test; /invoke',
+            'AI provider configuration and invocation.',
+          ],
+          [
+            '/api/command',
+            'POST /plan; /execute; /cancel; GET /runs; /runs/:runId',
+            'AI command planning and run management.',
+          ],
+          [
+            '/api/engine',
+            'GET /capabilities; POST /execute',
+            'Engine capability discovery and execution.',
+          ],
+          [
+            '/api/rds',
+            'GET /stats; /records; /records/:recordId; /stream; /export; POST /records and import route',
+            'RDS record operations.',
+          ],
+          [
+            '/api/scidata',
+            'GET /status; /report; /requirements; /element/:z; /bundle; POST /sync; /prune',
+            'SciData status, detail and synchronization.',
+          ],
         ],
       },
       {
         type: 'paragraph',
-        text: 'The software should not provide operational instructions for producing dangerous materials. Its purpose is scientific computation and responsible analysis.',
+        text: 'The server uses Express JSON parsing with a 1 MB request limit. In production it serves the built dist directory; in development it attaches Vite middleware.',
       },
     ],
   },
   {
     id: 'doc-section-14',
     number: 14,
-    title: 'Hardware and performance',
+    title: 'Project architecture and important folders',
     blocks: [
       {
-        type: 'paragraph',
-        text: 'The architecture is intended to support suitable CPU and GPU execution backends where the chosen scientific libraries and workloads allow it. Actual hardware needs depend on the model, dataset size, number of candidates and desired accuracy.',
-      },
-      { type: 'subheading', text: 'What should be documented for a real release' },
-      {
-        type: 'bullets',
-        items: [
-          'Minimum supported operating system and hardware.',
-          'Recommended CPU, memory and storage.',
-          'GPU requirements and supported accelerator versions, if applicable.',
-          'Required runtimes, libraries and other dependencies.',
-          'Expected limitations for large jobs.',
-          'Measured performance with the exact test environment and workload.',
+        type: 'table',
+        headers: ['Path', 'Responsibility'],
+        rows: [
+          ['src/App.tsx', 'Top-level application state, navigation and module integration.'],
+          ['src/components/', 'User interface components and workspaces.'],
+          ['src/components/graphs/', 'Binding energy, decay, nuclide and response graphs.'],
+          ['src/components/quantum/', 'Quantum-specific visual components.'],
+          ['src/components/rds/', 'RDS panel and record viewer.'],
+          ['src/components/scidata/', 'SciData modal and data management interface.'],
+          ['src/engine/', 'Scientific calculations, validation, reference data and discovery logic.'],
+          ['src/engine/quantum/', 'Quantum solvers and verification.'],
+          ['src/engine/molecular/', 'Molecular models, force field and dynamics support.'],
+          ['src/engine/tools/', 'Tool registry, executor and parameter/result validation.'],
+          ['src/perf/', 'Device profiling and performance governor.'],
+          ['src/state/', 'Central scientific application state.'],
+          ['src/workers/', 'Physics worker and worker-pool implementation.'],
+          ['server/ai/', 'AI adapters, provider manager, security and command orchestration.'],
+          ['server/scidata/', 'Acquisition orchestration, sources, validation and storage.'],
+          ['server/rds/', 'RDS service, storage and API.'],
+          ['public/data/', 'Runtime nuclide, predicted WS4 and reaction-rate JSON.'],
+          ['data/rds/', 'Persisted RDS manifest and newline-delimited records.'],
         ],
       },
       {
         type: 'paragraph',
-        text: 'A performance target is not a benchmark result. Throughput claims should only be published after repeatable measurements have been run and recorded.',
+        text: 'The project uses React 19, TypeScript, Vite 8, Express 4, Three.js 0.187, Tailwind CSS 4 and the Google GenAI SDK. package.json identifies the application package as react-example, version 0.0.0; metadata.json identifies the product as Atom Engine.',
       },
     ],
   },
   {
     id: 'doc-section-15',
     number: 15,
-    title: 'Development roadmap',
+    title: 'Security, configuration and deployment notes',
     blocks: [
       {
-        type: 'table',
-        headers: ['Stage', 'Main work'],
-        rows: [
-          [
-            '1. Foundation',
-            'Project structure, core data models, configuration, logging, errors and test framework.',
-          ],
-          [
-            '2. Atomic foundation',
-            'Periodic table data, element properties, atomic data structures and model interfaces.',
-          ],
-          [
-            '3. Mixer',
-            'Element combinations, environmental controls, molecular/material exploration and screening.',
-          ],
-          [
-            '4. Discovery Intelligence',
-            'Search, ranking, batch exploration, reference matching and uncertainty reporting.',
-          ],
-          [
-            '5. Nuclear Engine',
-            'Supported nuclear models, isotope exploration and conservation checks.',
-          ],
-          [
-            '6. Particle and Collider',
-            'Particle data, supported interaction models, energy/momentum handling and candidate reports.',
-          ],
-          [
-            '7. AI and API',
-            'REST API, JSON schemas, tool calling, documentation and access control.',
-          ],
-          [
-            '8. UI and visualisation',
-            'Mixer, Collider, results, graphs, useful 3D views, history and comparisons.',
-          ],
-          [
-            '9. Commercial preparation',
-            'Packaging, installation, licensing review, attribution, ownership documents and release checks.',
-          ],
+        type: 'bullets',
+        items: [
+          'Keep AI provider keys in server-side environment variables. The .env.example explicitly says optional provider keys are server-side only and must never be exposed to the client.',
+          'Do not commit the real .env file or API keys. The example file is a template, not a place for production secrets.',
+          'Use HTTPS and appropriate access controls when deploying beyond a private local environment.',
+          'Review CORS, authentication, rate limiting, request validation, logging and file import behavior before exposing the server publicly; this documentation does not assert that all production controls are implemented.',
+          'Set the correct APP_URL for the deployed host when the environment requires it.',
+          'Back up data/rds and any deployment-specific SciData storage before upgrades.',
         ],
       },
       {
-        type: 'paragraph',
-        text: 'The stages describe a development plan. They do not certify that any stage is complete. Scientific verification and large-scale benchmarking may continue as appropriate computing resources become available.',
+        type: 'callout',
+        text: 'These are deployment precautions. They are not claims that the archive has already been penetration-tested or security-certified.',
       },
     ],
   },
   {
     id: 'doc-section-16',
     number: 16,
-    title: 'Testing and release readiness',
+    title: 'Known limitations and items to verify',
     blocks: [
       {
-        type: 'paragraph',
-        text: 'A responsible release should include software tests and scientific checks. The specification calls for unit, integration, API, scientific benchmark, data validation, numerical regression, performance and installation tests.',
-      },
-      { type: 'subheading', text: 'What each test record should contain' },
-      {
-        type: 'bullets',
-        items: [
-          'Test name and purpose.',
-          'Environment and software version.',
-          'Model and dataset version.',
-          'Input parameters and expected result.',
-          'Actual result and measured deviation.',
-          'Pass/fail status and any relevant notes.',
-        ],
-      },
-      { type: 'subheading', text: 'Status labels' },
-      {
         type: 'table',
-        headers: ['Status', 'Use it when'],
+        headers: ['Item', 'What the supplied project guide/archive says'],
         rows: [
-          ['IMPLEMENTED', 'The actual code for the feature exists.'],
-          ['TESTED', 'The code was executed and passed the stated tests.'],
-          ['VALIDATED', 'Scientific outputs were compared with suitable references.'],
-          ['NOT YET TESTED', 'The code has not yet been executed in the relevant test.'],
-          ['NOT YET VALIDATED', 'Scientific reliability has not yet been established.'],
-          [
-            'DEFERRED',
-            'The work is intentionally postponed or depends on future resources.',
-          ],
+          ['Settings', 'Side-panel Settings button is not available.'],
+          ['Small assistant LLM', 'LLM inside the small assistant interface is not ready.'],
+          ['Atomic charge coverage', 'Guide states neutral atoms and one-electron ions only.'],
+          ['Nuclear reaction-rate coverage', 'Guide lists selected lighter elements: H, He, Li, C, N, O, Ne, Mg, Si and S.'],
+          ['Molecular breadth', 'Guide documents 10 molecules; do not imply arbitrary molecule support.'],
+          ['History import', 'History JSON export exists; guide says History JSON import is not available.'],
+          ['Nucleus XYZ', 'Coordinates are for visualisation, not measured positions.'],
+          ['Discovery frontier', 'Z≥119 items are candidate/tracked entries unless experimental evidence confirms them.'],
+          ['npm start', 'Guide warns that npm start currently errors; use the explicit tsx server command until verified.'],
+          ['RDS manifest', 'Manifest reports 34 records but NDJSON contains 36 non-empty lines; reconcile.'],
+          ['Performance claims', 'No verified throughput figure is included in the guide or archive metadata.'],
         ],
-      },
-      {
-        type: 'paragraph',
-        text: 'Never mark a test as passed if it was not run. Never mark a model as scientifically validated without evidence.',
       },
     ],
   },
   {
     id: 'doc-section-17',
     number: 17,
-    title: 'Commercial packaging and ownership',
+    title: 'Verification and release checklist',
     blocks: [
-      {
-        type: 'paragraph',
-        text: 'The specification describes a commercial source-code product. A customer package should be prepared so another developer can install, understand, operate and maintain it.',
-      },
-      { type: 'subheading', text: 'Expected delivery package' },
       {
         type: 'bullets',
         items: [
-          'Complete agreed source code.',
-          'Module and architecture documentation.',
-          'Installation and configuration instructions.',
-          'API and technical documentation.',
-          'Test suite and honest test report.',
-          'Deployment instructions.',
-          'Dependency and third-party licence information.',
-          'Version information and release notes.',
+          'Install dependencies with the supported Node.js version and confirm the lockfile is respected.',
+          'Run npm run lint and npm run build; record actual output and environment.',
+          "Run the relevant unit tests with the project's chosen test runner; package.json does not define a test script, so confirm the intended invocation.",
+          'Check each primary workflow: atomic, nuclear, molecular, subatomic, discovery, History, RDS, SciData and AI plan/execute.',
+          'Test without AI keys and with each configured provider; confirm Local Fallback behavior.',
+          'Confirm all AI secrets remain server-side.',
+          'Check SciData source provenance, units, uncertainty and status on representative elements.',
+          'Reconcile RDS manifest totals with the records file and test import/export round trips.',
+          'Test Ultra Mode on lower- and higher-capability devices; record hardware, browser, FPS and workload.',
+          'Verify production startup and direct Engine routing on the actual deployment target.',
+          'Create a clean backup and document the release version, build identifier and data snapshot.',
         ],
       },
-      { type: 'subheading', text: 'Source-code sale versus ownership transfer' },
       {
-        type: 'paragraph',
-        leadBold: 'Source-code sale:',
-        text: 'the buyer receives the code and the rights granted by the applicable licence or contract.',
-      },
-      {
-        type: 'paragraph',
-        leadBold: 'Ownership transfer:',
-        text: 'the buyer receives only the intellectual-property rights expressly included in a separate transfer agreement.',
-      },
-      {
-        type: 'paragraph',
-        text: 'Selling a copy of source code does not automatically transfer copyright. The agreement should clearly state what may be used, modified, redistributed or resold, and whether creator attribution must remain. This is a commercial and legal matter that should be reviewed under the applicable law.',
-      },
-      { type: 'subheading', text: 'Third-party components' },
-      {
-        type: 'paragraph',
-        text: 'Before commercial distribution, check the licences for software dependencies, scientific libraries and datasets. Some components may not be transferable or may impose attribution, notice or redistribution conditions. Do not claim ownership of third-party code or data.',
+        type: 'callout',
+        text: 'No build, lint, test suite or benchmark was run as part of producing this PDF. The checklist is a recommended verification plan, not a report of passing tests.',
       },
     ],
   },
@@ -736,37 +714,21 @@ export const DOC_SECTIONS: DocSection[] = [
     blocks: [
       {
         type: 'table',
-        headers: ['Term', 'Plain-English meaning'],
+        headers: ['Term', 'Meaning'],
         rows: [
-          ['API', 'A defined way for another program to request services from Atom Engine.'],
-          ['Candidate', 'A possible structure, combination or interaction being evaluated.'],
-          [
-            'Computational model',
-            'A mathematical or algorithmic representation used to estimate a scientific outcome.',
-          ],
-          ['Dataset', 'An organised collection of information used by the software.'],
-          [
-            'Isotope',
-            'A form of an element with the same number of protons but a different number of neutrons.',
-          ],
-          [
-            'Metastable',
-            'A state that can persist for some time even though a more stable state may exist.',
-          ],
-          [
-            'Model adapter',
-            'A connector that lets the main software use a particular scientific model.',
-          ],
-          ['Provenance', 'A record of where data or a result came from.'],
-          ['Screening', 'A quicker first check used to remove unsuitable candidates.'],
-          [
-            'Uncertainty',
-            'A description or estimate of how much a result may differ from the true value.',
-          ],
-          [
-            'Validation',
-            'Checking a result against suitable independent references or measurements.',
-          ],
+          ['Atomic number (Z)', 'Number of protons in a nucleus.'],
+          ['Neutron number (N)', 'Number of neutrons in a nucleus.'],
+          ['Nuclide', 'A nuclear species specified by proton and neutron counts.'],
+          ['Binding energy', 'Energy associated with holding a nucleus together.'],
+          ['Half-life', "Time for half of a radioactive sample's nuclei to decay."],
+          ['Q-value', 'Energy change associated with a nuclear reaction or decay.'],
+          ['SCF', 'Self-consistent-field method used in electronic-structure calculations.'],
+          ['PDG', 'Particle Data Group reference data used for particle comparison.'],
+          ['MD', 'Molecular dynamics; stepwise simulation of molecular motion.'],
+          ['RDS', 'Record Data Storage; run and process logging system.'],
+          ['SciData', 'Scientific data acquisition, storage and provenance area.'],
+          ['Web Worker', 'Browser background thread used to move selected computation away from the UI thread.'],
+          ['Ultra Mode', 'Higher resource-budget mode with warning and automatic performance reduction behavior.'],
         ],
       },
     ],
@@ -774,23 +736,20 @@ export const DOC_SECTIONS: DocSection[] = [
   {
     id: 'doc-section-19',
     number: 19,
-    title: 'Current documentation limitations',
+    title: 'Final project summary',
     blocks: [
       {
         type: 'paragraph',
-        text: 'This PDF is based on the supplied "Atom Engine — Master Development Prompt V3.0" specification. It explains the intended product and its engineering requirements in accessible language.',
+        text: 'The supplied archive contains a substantial scientific application structure: interactive workspaces, multiple scientific calculation domains, reference datasets, an AI provider and command layer, performance controls, SciData acquisition and RDS logging. Its strongest documentation requirement is to keep experimental measurements, published predictions, engine calculations, approximations and illustrative output clearly separated.',
       },
       {
         type: 'paragraph',
-        text: 'It is not based on a complete inspection of the current source-code archive. Therefore, it does not confirm exact source folders, file names, class names, implemented endpoints, current UI controls, dependency versions, build commands, test results, measured performance or feature completion.',
+        text: 'Before commercial handoff or public release, verify the build and test workflows, reconcile RDS counts, validate data provenance, test every advertised workflow and document the exact release configuration. This PDF is a source-based technical and user guide; it is not a certification of scientific accuracy, performance, security or production readiness.',
       },
       {
         type: 'paragraph',
-        text: 'To turn this into exact code-level documentation, the current engine ZIP or repository must be inspected. The final code-level manual should then add the real project tree, module-by-module implementation details, installation steps, configuration reference, actual API schemas, examples, test evidence and known bugs.',
-      },
-      {
-        type: 'callout',
-        text: 'The most important rule throughout this document is simple: describe what the software really does, identify what is still planned, and never present an unverified scientific prediction as a confirmed result.',
+        leadBold: 'Source boundary:',
+        text: 'This document was prepared from the uploaded Atomic-world-main.zip archive and its included Atom Engine Guide. No prior conversation memory was used. No external research was added.',
       },
     ],
   },

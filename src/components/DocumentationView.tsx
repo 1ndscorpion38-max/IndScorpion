@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import {
   DOC_COVER,
-  DOC_INTRO,
   DOC_SECTIONS,
   type DocBlock,
 } from '../data/documentationData';
@@ -104,8 +103,12 @@ function renderBlock(block: DocBlock, index: number) {
                       key={cIdx}
                       className={`px-4 py-3 leading-relaxed ${
                         cIdx === 0
-                          ? 'font-medium text-[#0A0A0C] sm:w-[32%]'
-                          : 'text-[#3F3F46]'
+                          ? block.headers.length > 2
+                            ? 'font-medium text-[#0A0A0C] sm:w-[24%]'
+                            : 'font-medium text-[#0A0A0C] sm:w-[32%]'
+                          : block.headers.length > 2 && cIdx === 1
+                            ? 'text-[#3F3F46] sm:w-[32%]'
+                            : 'text-[#3F3F46]'
                       }`}
                     >
                       {cell}
@@ -166,14 +169,9 @@ export function DocumentationView() {
         <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#52525B]">
           {DOC_COVER.lead}
         </p>
-        <p className="mx-auto mt-6 max-w-2xl text-sm text-[#3F3F46]">
-          <strong className="font-semibold text-[#0A0A0C]">{DOC_COVER.basisLabel}</strong>{' '}
-          {DOC_COVER.basisText}
+        <p className="mx-auto mt-6 max-w-2xl rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] px-5 py-4 text-sm font-medium leading-relaxed text-[#27272A]">
+          {DOC_COVER.note}
         </p>
-        <div className="mx-auto mt-6 max-w-2xl rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] px-5 py-4 text-left text-sm leading-relaxed text-[#27272A]">
-          {DOC_COVER.callout}
-        </div>
-        <p className="mt-5 text-xs text-[#52525B]">{DOC_COVER.footerNote}</p>
       </div>
 
       {/* Main documentation layout: sticky TOC sidebar on desktop, collapsible on mobile */}
@@ -230,24 +228,6 @@ export function DocumentationView() {
         </aside>
 
         <article className="lg:col-span-8 space-y-12 min-w-0">
-          {/* How to read this document */}
-          <section className="space-y-4 border-b border-[#E4E4E7] pb-10">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0A0A0C]">
-              {DOC_INTRO.heading}
-            </h2>
-            {DOC_INTRO.paragraphs.map((paragraph, i) => (
-              <p key={i} className="text-[15px] leading-relaxed text-[#3F3F46]">
-                {paragraph}
-              </p>
-            ))}
-            <div className="rounded-xl border border-[#E4E4E7] bg-[#F4F4F5] px-5 py-4 text-sm leading-relaxed text-[#27272A]">
-              <strong className="font-semibold text-[#0A0A0C]">
-                {DOC_INTRO.calloutLead}
-              </strong>{' '}
-              {DOC_INTRO.calloutText}
-            </div>
-          </section>
-
           {/* All 19 sections */}
           {DOC_SECTIONS.map((section) => (
             <section
